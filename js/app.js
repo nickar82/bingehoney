@@ -126,6 +126,7 @@ function act(id, a) {
     const nw = s.w === a ? "" : a;
     setState(id, { w: nw });
     toast(WMSG[a][nw ? 0 : 1]);
+    if (curMovie && String(curMovie.id) === String(id)) renderSeasons(curMovie);
   }
 }
 function pressed(id, a) { const s = st(id); return a === "up" ? s.v === 1 : a === "down" ? s.v === -1 : s.w === a; }
@@ -411,7 +412,7 @@ function openListModal(showId, renameId) {
 /* stats (Pro) */
 // episodes and minutes watched for a show: ticked episodes, or all episodes if marked Finished without ticking
 function watchedOf(m) {
-  const n = epCount(m) || (m.w === "seen" ? m.ne || 0 : 0);
+  const n = m.w === "seen" ? Math.max(epCount(m), m.ne || 0) : epCount(m);
   return { eps: n, mins: n * (m.ert || 0), noRt: n && !m.ert };
 }
 function statsHTML() {
@@ -563,12 +564,14 @@ function airedMap(m) {
   }
   return out;
 }
+// a series marked Finished counts every aired episode as watched, even ones not ticked
+const epDone = (s, sn, e) => !!(s.eps?.[sn]?.[e] || s.w === "seen");
 function progressOf(m, s) {
-  const am = airedMap(m), eps = s.eps || {};
+  const am = airedMap(m);
   let total = 0, done = 0, next = null;
   for (const [sn, n] of Object.entries(am).sort((a, b) => a[0] - b[0])) {
     total += n;
-    for (let e = 1; e <= n; e++) { if (eps[sn]?.[e]) done++; else if (!next) next = { s: +sn, e }; }
+    for (let e = 1; e <= n; e++) { if (epDone(s, sn, e)) done++; else if (!next) next = { s: +sn, e }; }
   }
   return { total, done, next };
 }
@@ -585,7 +588,7 @@ function renderSeasons(m) {
     ? `<div class="colprog"><div class="ptxt">You've watched <b>${pr.done}</b> of ${pr.total} aired episodes${pr.next ? ` · next up: <button class="linkbtn" data-goto-ep="${pr.next.s}">${SE(pr.next.s, pr.next.e)}</button>` : pr.total && pr.done >= pr.total ? (m.next_episode_to_air ? " · all caught up!" : " · all done!") : ""}</div><div class="track"><i style="width:${pct}%"></i></div></div>`
     : `<p class="small"><button class="linkbtn" data-open-pro>Tick off episodes and track your progress with Pro</button></p>`;
   sec.innerHTML = `<h2>Seasons &amp; episodes</h2>${prog}
-    <div class="chips seasontabs" role="tablist" aria-label="Seasons">${seasons.map(x => { const sd = Object.keys(s.eps?.[x.season_number] || {}).length; return `<button class="chip" role="tab" data-season="${x.season_number}" aria-pressed="${x.season_number === sel}">${x.season_number ? "Season " + x.season_number : "Specials"}${isPro() && sd ? ` <b>${sd}/${x.episode_count}</b>` : ` <small>${x.episode_count}</small>`}</button>`; }).join("")}</div>
+    <div class="chips seasontabs" role="tablist" aria-label="Seasons">${seasons.map(x => { const sd = s.w === "seen" && x.season_number > 0 ? Math.min(x.episode_count, airedMap(m)[x.season_number] ?? x.episode_count) : Object.keys(s.eps?.[x.season_number] || {}).length; return `<button class="chip" role="tab" data-season="${x.season_number}" aria-pressed="${x.season_number === sel}">${x.season_number ? "Season " + x.season_number : "Specials"}${isPro() && sd ? ` <b>${sd}/${x.episode_count}</b>` : ` <small>${x.episode_count}</small>`}</button>`; }).join("")}</div>
     <div id="seasonBox"><p class="mut">Loading episodes…</p></div>`;
   sec.onclick = e => {
     const t = e.target.closest("[data-season]"); if (t) { seasonSel[id] = +t.dataset.season; renderSeasons(m); return; }
@@ -606,14 +609,15 @@ async function loadSeason(m, n) {
   let se;
   try { se = await tmdb(`/tv/${m.id}/season/${n}`); } catch (e) { box.innerHTML = errBox(e); return; }
   if (curMovie !== m || seasonSel[String(m.id)] !== n || !$("#seasonBox")) return;
-  const id = String(m.id), done = st(id).eps?.[n] || {}, today = todayStr(), pro = isPro();
+  const id = String(m.id), sv = st(id), today = todayStr(), pro = isPro();
+  const done = new Proxy({}, { get: (_, e) => sv.eps?.[n]?.[e] || (sv.w === "seen" && n > 0 ? "?" : undefined) });
   const eps = se.episodes || [];
   curSeasonAired = eps.filter(e => e.air_date && e.air_date <= today).map(e => e.episode_number);
   const allDone = curSeasonAired.length && curSeasonAired.every(x => done[x]);
   box.innerHTML = `<div class="seasonhead">${se.poster_path ? `<img src="${esc(IMG(se.poster_path, "w185"))}" alt="" loading="lazy">` : ""}<div><h3>${esc(se.name || (n ? "Season " + n : "Specials"))}</h3><p class="mut">${[se.air_date ? year(se.air_date) : "", `${eps.length} episodes`, se.vote_average ? `★ ${se.vote_average.toFixed(1)}` : ""].filter(Boolean).join(" · ")}</p>${se.overview ? `<p class="sov">${esc(se.overview)}</p>` : ""}
     ${curSeasonAired.length ? `<button class="btn ghost sm" data-season-all="${allDone ? 0 : 1}">${pro ? "" : ICON.lock}${allDone ? "Unmark season" : "Mark season as watched"}</button>` : ""}</div></div>
     <ol class="eps">${eps.map(e => {
-      const future = !e.air_date || e.air_date > today, on = !!done[e.episode_number], ov = e.overview || "";
+      const future = !e.air_date || e.air_date > today, on = !future && !!done[e.episode_number], ov = e.overview || "";
       return `<li class="ep${on ? " done" : ""}${future ? " future" : ""}">
         <div class="still">${e.still_path ? `<img src="${esc(IMG(e.still_path, "w300"))}" alt="" loading="lazy">` : `<span>${esc(n ? SE(n, e.episode_number) : "Special")}</span>`}</div>
         <div class="epi"><div class="eph"><span class="epn">${n ? "E" + e.episode_number : "#" + e.episode_number}</span><b>${esc(e.name || "Episode " + e.episode_number)}</b></div>
@@ -624,6 +628,8 @@ async function loadSeason(m, n) {
 }
 function toggleEps(m, sn, list, on) {
   const id = String(m.id), cur = st(id), eps = JSON.parse(JSON.stringify(cur.eps || {}));
+  // unticking an episode of a Finished series: keep all the others as watched (no date), move it back to Watching
+  if (!on && cur.w === "seen") for (const [s2, n2] of Object.entries(airedMap(m))) { eps[s2] = eps[s2] || {}; for (let e = 1; e <= n2; e++) eps[s2][e] = eps[s2][e] || "?"; }
   const se = eps[sn] = eps[sn] || {}, today = todayStr();
   list.forEach(e => { if (on) se[e] = se[e] || today; else delete se[e]; });
   const patch = { eps };
@@ -631,7 +637,7 @@ function toggleEps(m, sn, list, on) {
   const ended = m.status === "Ended" || m.status === "Canceled";
   if (on && pr.total && pr.done >= pr.total && ended) { patch.w = "seen"; toast(`You finished ${m.name}!`); }
   else if (on && cur.w !== "on" && cur.w !== "seen") { patch.w = "on"; toast(list.length > 1 ? `${list.length} episodes marked as watched` : "Episode watched · added to Watching"); }
-  else if (!on && cur.w === "seen" && pr.done < pr.total) { patch.w = "on"; toast("Moved back to Watching"); }
+  else if (!on && cur.w === "seen") { patch.w = "on"; toast("Moved back to Watching"); }
   else toast(on ? (list.length > 1 ? `${list.length} episodes marked as watched` : "Episode watched") : (list.length > 1 ? "Season unmarked" : "Episode unmarked"));
   setState(id, patch);
   renderSeasons(m);
