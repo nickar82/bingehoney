@@ -1,0 +1,48 @@
+// BingeHoney settings (TV series sister site of Flickhoney).
+// You can paste your keys here, OR leave them empty and enter them in the
+// site's Settings window (they are then saved in your browser only).
+//
+// TMDB key (free): https://www.themoviedb.org/settings/api
+//   Either the short "API Key" or the long "API Read Access Token" works.
+// OMDb key (free, optional): https://www.omdbapi.com/apikey.aspx
+//   Adds IMDb, Rotten Tomatoes and Metacritic scores.
+//
+// NOTE: when the site is public on the internet, anyone can read keys put
+// in this file. That is normal for TMDB/OMDb free keys, but you can move
+// the calls to a small server later if you want to hide them.
+
+window.BINGEHONEY_CONFIG = {
+  TMDB_KEY: "b1cb0268943576c44f7f7c1c0d82c066",
+  OMDB_KEY: "c755acd3",
+  COUNTRY: "GR",      // where-to-watch country (two-letter code)
+  LANGUAGE: "en-US",  // series text language, e.g. "el-GR" for Greek
+  FLICKHONEY_URL: "https://films.nickar82.com", // "Movies" link to the sister site (change to https://flickhoney.com later)
+
+  // ---- Ads (Google AdSense) ----
+  // Leave CLIENT empty until your AdSense account is approved. Until then the
+  // ad spaces show a small "Go Pro" banner instead. Pro members never see ads.
+  ADS: {
+    CLIENT: "",            // e.g. "ca-pub-1234567890123456"
+    SLOTS: {               // ad unit IDs from AdSense > Ads > By ad unit
+      home: "",            // wide banner under Discover
+      grid: "",            // in-feed ad between series posters
+      movie: "",           // on each series page
+      footer: ""           // above the footer
+    }
+  },
+
+  // ---- BingeHoney Pro (Lemon Squeezy) ----
+  PRO: {
+    PRICE_MONTHLY: "$1.99",
+    PRICE_YEARLY: "$19.90",          // 10 x 1.99 = 2 months free
+    PRICE_LIFETIME: "$39.99",        // one payment, Pro forever (set "" to hide this plan)
+    MONTHLY_URL: "",                 // Lemon Squeezy checkout link for the monthly plan
+    YEARLY_URL: "",                  // Lemon Squeezy checkout link for the yearly plan
+    LIFETIME_URL: "",                // Lemon Squeezy checkout link for the lifetime (single payment) product
+    STORE_ID: "",                    // your Lemon Squeezy store ID (number), stops keys from other stores
+    PRODUCT_IDS: [],                 // e.g. [123456] - the Pro product ID
+    // Where license keys are checked. Leave as is; if browsers block it,
+    // deploy worker/license-proxy.js on Cloudflare and put its URL here.
+    LICENSE_API: "https://api.lemonsqueezy.com/v1/licenses"
+  }
+};
