@@ -924,6 +924,7 @@ async function activatePro(key) {
   store.set(LKEY, lic); applyPro();
 }
 async function revalidatePro(force) {
+  if (lic && lic.owner) return; // owner's own browser: Pro without a Lemon Squeezy key
   if (!lic || (!force && Date.now() - lic.checked < 3 * 864e5)) return;
   try {
     const j = await licCall("validate", { license_key: lic.key, instance_id: lic.instance || "" });
@@ -967,7 +968,7 @@ function renderProModal(reason) {
   const perMonth = (parseFloat(String(PRO.PRICE_YEARLY).replace(/[^\d.]/g, "")) / 12).toFixed(2);
   box.innerHTML = `<button class="x" data-close aria-label="Close">✕</button>
     <div class="prohead"><svg class="mark big" aria-hidden="true"><use href="#remote"/></svg><div><h2 id="proTitle">BingeHoney <b>Pro</b></h2>${reason ? `<p class="mut">${esc(reason)}</p>` : `<p class="mut">More honey, no ads.</p>`}</div></div>
-    ${p ? `<div class="prook">${ICON.check}<div><b>You're Pro. Thank you!</b><span>${esc(lic.plan || "BingeHoney Pro")}${lic.email ? " · " + esc(lic.email) : ""} · key ending ${esc(lic.key.slice(-4))}</span></div></div>` : ""}
+    ${p ? `<div class="prook">${ICON.check}<div><b>You're Pro. Thank you!</b><span>${lic.owner ? "Owner mode on this browser" : `${esc(lic.plan || "BingeHoney Pro")}${lic.email ? " · " + esc(lic.email) : ""} · key ending ${esc(lic.key.slice(-4))}`}</span></div></div>` : ""}
     <ul class="feats">${FEATURES.map(([t, d]) => `<li>${ICON.check}<div><b>${t}</b><span>${d}</span></div></li>`).join("")}<li class="soon"><span class="soontag">Coming later</span><div><b>Sync across devices and new-episode alerts</b><span>Get told when a new episode of a series you watch comes out, or when a series arrives on your services.</span></div></li></ul>
     ${p ? `<div class="proacts"><button class="btn ghost" id="proCheck">Check subscription</button><button class="btn ghost danger" id="proRemove">Remove Pro from this browser</button></div>` : `
     <div class="plans">${plan("Monthly", PRO.PRICE_MONTHLY, "month", PRO.MONTHLY_URL, "Cancel any time.", false)}${plan("Yearly", PRO.PRICE_YEARLY, "year", PRO.YEARLY_URL, `About $${perMonth} a month.`, true)}${PRO.PRICE_LIFETIME ? plan("Lifetime", PRO.PRICE_LIFETIME, "once", PRO.LIFETIME_URL, "Pay once, Pro forever.", false) : ""}</div>
