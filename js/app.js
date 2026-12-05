@@ -51,7 +51,6 @@ const nm = m => m.name || m.title || m.t || "";               // a show's name f
 const air = m => m.first_air_date || m.release_date || "";    // first air date
 const SE = (s, e) => `S${pad(s)}E${pad(e)}`;
 $$("[data-icon]").forEach(e => e.innerHTML = ICON[e.dataset.icon]);
-$$(".sister,.sisterf").forEach(a => a.href = cfg.FLICKHONEY_URL);
 
 let toastT;
 function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 1800); }
