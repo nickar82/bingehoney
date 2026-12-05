@@ -1,6 +1,6 @@
 # BingeHoney
 
-TV series wiki, sister site of [Flickhoney](https://films.nickar82.com): every series with seasons and episodes,
+TV series wiki, sister site of [Flickhoney](https://flickhoney.com): every series with seasons and episodes,
 ratings (TMDB, IMDb, Rotten Tomatoes, Metacritic, Trakt), trailers, cast & crew with bios, soundtrack with previews,
 pictures, reviews, where to watch, watchlists (To watch / Watching / Finished), likes, custom lists and stats.
 A Nickar Electronic Games '82 project. Same design and code base as Flickhoney.

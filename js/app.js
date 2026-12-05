@@ -9,7 +9,7 @@ const store = {
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
 };
 const base = window.BINGEHONEY_CONFIG || {};
-const cfg = Object.assign({ TMDB_KEY: "", OMDB_KEY: "", COUNTRY: "GR", LANGUAGE: "en-US", FLICKHONEY_URL: "https://films.nickar82.com" }, base);
+const cfg = Object.assign({ TMDB_KEY: "", OMDB_KEY: "", COUNTRY: "GR", LANGUAGE: "en-US", FLICKHONEY_URL: "https://flickhoney.com" }, base);
 const saved = store.get(SKEY, {});
 for (const k of ["TMDB_KEY", "OMDB_KEY", "COUNTRY"]) if (saved[k]) cfg[k] = saved[k];
 

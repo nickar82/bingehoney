@@ -16,7 +16,7 @@ window.BINGEHONEY_CONFIG = {
   OMDB_KEY: "c755acd3",
   COUNTRY: "GR",      // where-to-watch country (two-letter code)
   LANGUAGE: "en-US",  // series text language, e.g. "el-GR" for Greek
-  FLICKHONEY_URL: "https://films.nickar82.com", // "Movies" link to the sister site (change to https://flickhoney.com later)
+  FLICKHONEY_URL: "https://flickhoney.com", // "Movies" link to the sister site
 
   // ---- Ads (Google AdSense) ----
   // Leave CLIENT empty until your AdSense account is approved. Until then the
