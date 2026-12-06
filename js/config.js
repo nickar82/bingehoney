@@ -68,8 +68,8 @@ window.HONEY_SITE = {
   // FORM_URL: Brevo → Contacts → Forms → this site's form → Share → the form's action URL (…sibforms.com/serve/…)
   // LIST_ID: the number of this site's Brevo list. Sending runs from .github/workflows/newsletter.yml (needs the BREVO_KEY secret).
   NEWS: {
-    FORM_URL: "",
-    LIST_ID: 0,
+    FORM_URL: "https://36685711.sibforms.com/serve/MUIFACf4K9E74s_XbIxf4tRdHsf8BOVThFz9d-J2x5AKEsqYcTa-EpJAb-gp1K0ySKSqvMVxSPSlrzfj7JG7T3GYbHFDU7sgUfvS-v7-9MJ8p8RwNceIb6X8Q3aagchDDUguF3eso49PgFGcjxxnijfcLSkmHu3tNcWSGT2otbveyZD_ht5yLhflq4gz5eycWx0aTd-YK6yGUnBOQA",
+    LIST_ID: 4,
     SENDER_EMAIL: "news@bingehoney.com",
     SENDER_NAME: "BingeHoney",
     LABEL: "Email me the weekly BingeHoney newsletter"
