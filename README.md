@@ -26,17 +26,13 @@ Same as Flickhoney: put your `ca-pub-...` ID in `ADS.CLIENT`, create ad units `h
 (series page), `footer`, add `ads.txt`, and turn on the EU consent message.
 Until `ADS.CLIENT` is set, the ad spaces show a "Go Pro" banner. Pro members see no ads.
 
-## Pro ($1.99/month, $19.90/year, $39.99 lifetime) with Lemon Squeezy
-BingeHoney Pro is its **own product**, separate from Flickhoney Pro (a Flickhoney key does not unlock BingeHoney).
-1. In Lemon Squeezy, new product "BingeHoney Pro", type Subscription, variants Monthly $1.99 and Yearly $19.90,
-   **License keys** on (activation limit e.g. 5).
-2. Lifetime: product "BingeHoney Pro Lifetime", Single payment, $39.99, license keys on, no expiry.
-3. In `js/config.js` put the three checkout links in `PRO.MONTHLY_URL`, `PRO.YEARLY_URL`, `PRO.LIFETIME_URL`,
-   your store ID in `PRO.STORE_ID`, and **both BingeHoney product IDs** in `PRO.PRODUCT_IDS` (e.g. `[111111, 222222]`).
-   That stops Flickhoney keys from working here.
-
-If activating a key shows "Couldn't reach the license server", deploy `worker/license-proxy.js` on Cloudflare
-(free; it already allows both domains) and set `PRO.LICENSE_API` to its URL.
+## Pro ($1.99/month, $19.90/year, $39.99 lifetime) with Polar
+Payments, EU VAT and license keys are handled by Polar (polar.sh/dashboard/nickar82).
+Each site has its own "<Site> Pro key" benefit (license keys, max 5 devices) and three products
+(Monthly, Yearly, Lifetime) with checkout links. `PRO` in `js/config.js` holds the three checkout
+links, the Polar organization ID and this site's benefit ID. Keys are checked in the browser with
+Polar's public customer-portal API, so no server or secret is needed. After paying, buyers come back
+to `/?pro=thanks` and paste the key from their receipt email.
 
 ## Credits
 Data and images: TMDB (this product uses the TMDB API but is not endorsed or certified by TMDB),
