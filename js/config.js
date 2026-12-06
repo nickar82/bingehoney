@@ -57,10 +57,10 @@ window.HONEY_SITE = {
   LIC_KEY: "bingehoney.pro.v1",          // and Pro
   AUTH: {
     FIREBASE: {                      // Firebase console → Project settings → Your apps → Web app → config
-      apiKey: "",
-      authDomain: "",               // e.g. "bingehoney-app.firebaseapp.com"
-      projectId: "",
-      appId: ""
+      apiKey: "AIzaSyCuadqQVcQaWB2Hdt6F7rd4UyjsDKGvDes",
+      authDomain: "bingehoney-61352.firebaseapp.com",
+      projectId: "bingehoney-61352",
+      appId: "1:418655210819:web:782d3c75ed124fb1d5f3f6"
     },
     PROVIDERS: ["google"]           // add "facebook", "microsoft", "apple", "github", "twitter" once switched on in Firebase
   }
