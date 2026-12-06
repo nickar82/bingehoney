@@ -63,5 +63,15 @@ window.HONEY_SITE = {
       appId: "1:418655210819:web:782d3c75ed124fb1d5f3f6"
     },
     PROVIDERS: ["google"]           // add "facebook", "microsoft", "apple", "github", "twitter" once switched on in Firebase
+  },
+  // Weekly newsletter (Brevo) for signed-in people who tick the box in their account window.
+  // FORM_URL: Brevo → Contacts → Forms → this site's form → Share → the form's action URL (…sibforms.com/serve/…)
+  // LIST_ID: the number of this site's Brevo list. Sending runs from .github/workflows/newsletter.yml (needs the BREVO_KEY secret).
+  NEWS: {
+    FORM_URL: "",
+    LIST_ID: 0,
+    SENDER_EMAIL: "news@bingehoney.com",
+    SENDER_NAME: "BingeHoney",
+    LABEL: "Email me the weekly BingeHoney newsletter"
   }
 };
