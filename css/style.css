@@ -601,3 +601,5 @@ body.compact .grid .card h3,body.compact .grid .card .yr{display:none}
 .netlogo img{height:20px;width:auto;max-width:90px;object-fit:contain}
 .dl dd .netlogo::after{content:none!important}
 @media(max-width:700px){.links .sister{display:none}}
+
+.speople{margin:4px 0 18px}
