@@ -109,7 +109,7 @@ function setState(id, patch) {
   const cur = Object.assign({ id }, db.shows[id] || {}, info, patch, { at: Date.now() });
   if (cur.my && !Object.values(cur.my).some(v => v !== undefined && v !== "" && v !== 0)) delete cur.my;
   if (cur.eps) { for (const s in cur.eps) if (!Object.keys(cur.eps[s]).length) delete cur.eps[s]; if (!Object.keys(cur.eps).length) delete cur.eps; }
-  if (!cur.v && !cur.w && !cur.my && !cur.eps && !inLists(id)) delete db.shows[id]; else db.shows[id] = cur;
+  if (!cur.v && !cur.w && !cur.own && !cur.my && !cur.eps && !inLists(id)) delete db.shows[id]; else db.shows[id] = cur;
   store.set(DBKEY, db);
   syncButtons(id); counts();
   if (!$("#home").hidden) renderList();
@@ -148,7 +148,7 @@ function card(m, rmList) {
   remember(m);
   const id = m.id, t = nm(m), p = m.poster_path ?? m.p, y = year(air(m)) || m.y || "", r = m.vote_average ?? m.r;
   const btns = ["up", "down", "to", "on", "seen"].map(a => `<button class="vb ${a}" data-act="${a}" data-id="${id}" aria-pressed="${pressed(String(id), a)}" aria-label="${LABEL[a]}" title="${LABEL[a]}">${ICON[a]}</button>`).join("");
-  return `<a class="card" href="#show/${id}" data-mid="${id}"><div class="poster">${p ? `<img src="${esc(IMG(p))}" alt="" loading="lazy">` : `<div class="noimg">${esc(t)}</div>`}${r ? `<span class="badge">${ICON.star}${Number(r).toFixed(1)}</span>` : ""}${flag(st(String(id)).w)}<div class="votes">${btns}</div>${rmList ? `<button class="rm" data-rm="${id}" data-list="${rmList}" aria-label="Remove from list" title="Remove from list">✕</button>` : ""}</div><h3>${esc(t)}</h3><span class="yr">${esc(y)}</span></a>`;
+  return `<a class="card" href="#show/${id}" data-mid="${id}"><div class="poster">${p ? `<img src="${esc(IMG(p))}" alt="" loading="lazy">` : `<div class="noimg">${esc(t)}</div>`}${r ? `<span class="badge">${ICON.star}${Number(r).toFixed(1)}</span>` : ""}${flag(st(String(id)).w)}${ownOf(id) ? `<span class="ownf" title="${esc(ownLabel(ownOf(id)))}">${ICON.own}</span>` : ""}<div class="votes">${btns}</div>${rmList ? `<button class="rm" data-rm="${id}" data-list="${rmList}" aria-label="Remove from list" title="Remove from list">✕</button>` : ""}</div><h3>${esc(t)}</h3><span class="yr">${esc(y)}</span></a>`;
 }
 const skeletons = n => Array.from({ length: n }, () => `<div><div class="skel"></div></div>`).join("");
 const errBox = e => `<div class="empty">${e && e.status === 401 ? "Couldn't load right now. Please try again in a few minutes." : "Couldn't load series. Check your internet connection and try again."}</div>`;
@@ -364,11 +364,11 @@ $("#searchForm").onsubmit = e => { e.preventDefault(); clearTimeout(qT); go("bro
 
 /* ---------- my lists ---------- */
 let tab = "to", onlySvc = false;
-const BASE_TABS = [["to", "To watch"], ["on", "Watching"], ["seen", "Finished"], ["up", "Liked"], ["down", "Disliked"]];
+const BASE_TABS = [["to", "To watch"], ["on", "Watching"], ["seen", "Finished"], ["up", "Liked"], ["down", "Disliked"], ["own", "Owned"]];
 const SPECIAL = { upnext: ["Up next", "tv", () => upNextHTML()], diary: ["Diary", "cal", () => diaryHTML()], people: ["Following", "user", () => peopleHTML()], stats: ["My stats", "stats", () => statsHTML()], wrapped: ["Wrapped", "gift", () => wrappedHTML()] };
 function renderTabs() {
   const all = Object.values(db.shows);
-  const n = { to: all.filter(m => m.w === "to").length, on: all.filter(m => m.w === "on").length, seen: all.filter(m => m.w === "seen").length, up: all.filter(m => m.v === 1).length, down: all.filter(m => m.v === -1).length };
+  const n = { to: all.filter(m => m.w === "to").length, on: all.filter(m => m.w === "on").length, seen: all.filter(m => m.w === "seen").length, up: all.filter(m => m.v === 1).length, down: all.filter(m => m.v === -1).length, own: all.filter(m => m.own).length };
   const lock = isPro() ? "" : `<span class="protag">${ICON.lock}PRO</span>`;
   $("#tabs").innerHTML = BASE_TABS.map(([k, l]) => `<button class="chip" data-tab="${k}" aria-pressed="${tab === k}">${ICON[k]}${l} <b>${n[k]}</b></button>`).join("")
     + Object.entries(db.lists).sort((x, y) => x[1].at - y[1].at).map(([k, l]) => `<button class="chip" data-tab="L:${k}" aria-pressed="${tab === "L:" + k}">${ICON.list}${esc(l.name)} <b>${l.ids.length}</b></button>`).join("")
@@ -378,12 +378,13 @@ function renderTabs() {
 $("#tabs").onclick = e => {
   if (e.target.closest("[data-newlist]")) { if (!isPro()) return openPro("Custom lists are part of BingeHoney Pro."); return openListModal(null); }
   const b = e.target.closest("[data-tab]"); if (!b) return;
+  if (b.dataset.tab === "own" && !isPro()) return openPro("Your owned collection is part of BingeHoney Pro.");
   if (SPECIAL[b.dataset.tab] && !isPro()) return openPro(`${SPECIAL[b.dataset.tab][0]} is part of BingeHoney Pro.`);
   tab = b.dataset.tab; onlySvc = false; renderList();
 };
 function renderList() {
   if (tab.startsWith("L:") && !db.lists[tab.slice(2)]) tab = "to";
-  if ((SPECIAL[tab] || tab.startsWith("L:")) && !isPro()) tab = "to";
+  if ((SPECIAL[tab] || tab.startsWith("L:") || tab === "own") && !isPro()) tab = "to";
   renderTabs(); counts();
   const grid = $("#listGrid"), sb = $("#statsBox"), tools = $("#listTools");
   tools.innerHTML = ""; sb.hidden = !SPECIAL[tab]; grid.hidden = !!SPECIAL[tab];
@@ -399,8 +400,8 @@ function renderList() {
     $("#delList").onclick = e => { const b = e.currentTarget; if (b.dataset.sure) { const ids = L.ids; delete db.lists[rm]; ids.forEach(id => setState(id, {})); store.set(DBKEY, db); tab = "to"; renderList(); toast("List deleted"); } else { b.dataset.sure = 1; b.textContent = "Click again to delete"; } };
   } else {
     name = BASE_TABS.find(t => t[0] === tab)[1];
-    all = Object.values(db.shows).filter(m => tab === "up" ? m.v === 1 : tab === "down" ? m.v === -1 : m.w === tab).sort((a, b) => b.at - a.at);
-    empty = { to: "Nothing to watch yet. Press the bookmark on any poster to add it here.", on: "You're not watching anything yet. Press ▶ on a poster, or tick off episodes on a series page.", seen: "No finished series yet. Press the eye on a poster to mark one.", up: "No liked series yet.", down: "No disliked series yet." }[tab];
+    all = Object.values(db.shows).filter(m => tab === "own" ? !!m.own : tab === "up" ? m.v === 1 : tab === "down" ? m.v === -1 : m.w === tab).sort((a, b) => b.at - a.at);
+    empty = { own: "Nothing in your collection yet. Open a title and press “Owned?” to add it with the format you own it on.", to: "Nothing to watch yet. Press the bookmark on any poster to add it here.", on: "You're not watching anything yet. Press ▶ on a poster, or tick off episodes on a series page.", seen: "No finished series yet. Press the eye on a poster to mark one.", up: "No liked series yet.", down: "No disliked series yet." }[tab];
     tools.innerHTML = all.length ? `<div class="ltools"><span class="mut">${all.length} series</span>${tab === "to" ? `<button class="chip" id="onlySvc" aria-pressed="${onlySvc}">Only on my services${lock}</button>` : ""}<button class="btn ghost" id="shareList">${ICON.share}Share list${lock}</button></div>` : "";
     const os = $("#onlySvc");
     if (os) os.onclick = () => { if (!isPro()) return openPro("Your streaming services are part of BingeHoney Pro."); if (!myServices().length) { toast("Choose your services in ⚙ Settings first"); return; } onlySvc = !onlySvc; renderList(); };
@@ -548,12 +549,14 @@ async function showMovie(id) {
         ${nx ? `<p class="nextair">${ICON.bell}<span>Next episode: <b>${SE(nx.season_number, nx.episode_number)}${nx.name && !/^Episode \d+$/.test(nx.name) ? " · " + esc(nx.name) : ""}</b> on ${esc(longDate(nx.air_date))}</span></p>` : ""}
         <p class="overview">${esc(m.overview || "No description yet.")}</p>
         <div class="crew">${creators.length ? `<span>Created by <b>${esc(creators.join(", "))}</b></span>` : ""}${nets.length ? `<span>On <b>${esc(nets.slice(0, 3).join(", "))}</b></span>` : ""}</div>
-        <div class="myvote">${voteBtns}<button class="btn ghost" id="addList">${ICON.list}Add to list${isPro() ? "" : ` <span class="protag">${ICON.lock}PRO</span>`}</button><button class="btn" id="shareBtn">${ICON.share}Share</button></div>
+        <div class="myvote">${voteBtns}<button class="btn ghost" id="addList">${ICON.list}Add to list${isPro() ? "" : ` <span class="protag">${ICON.lock}PRO</span>`}</button>${ownBtn(m.id, [])}<button class="btn" id="shareBtn">${ICON.share}Share</button></div>
       </div>
     </div>
   </section>
 
   <section class="sec" id="myDiary"></section>
+
+  ${dykSection(m)}
 
   <section class="sec"><h2>Ratings</h2><div class="scores" id="scores">${scoreCards(m, null, imdbId)}</div>
 </section>
@@ -1023,6 +1026,7 @@ function applyPro() {
   const al = $("#addList"); if (al) al.innerHTML = `${ICON.list}Add to list${p ? "" : ` <span class="protag">${ICON.lock}PRO</span>`}`;
 }
 const FEATURES = [
+  ["Owned collection", "Mark what you own and where: Blu-ray, 4K, Apple TV, Prime Video and more."],
   ["No ads, anywhere", "A clean BingeHoney on every page."],
   ["Episode tracking", "Tick off every episode, mark whole seasons, see exactly where you left off."],
   ["Up next", "All the series you're watching in one place, with the next episode and new air dates."],
@@ -1550,12 +1554,142 @@ addEventListener("hashchange", route);
 
 /* ---------- start ---------- */
 let started = false;
+
+/* ==========================================================
+   Owned collection (Pro), On this day, Did you know
+   ========================================================== */
+ICON.own = '<svg class="i" viewBox="0 0 24 24"><path d="M21 7.5 12 3 3 7.5v9L12 21l9-4.5zM12 5.2l5.9 2.9L12 11 6.1 8.1zM5 9.7l6 3v6l-6-3zm8 9v-6l6-3v6z"/></svg>';
+const OWN_FORMATS = ["Complete series box set", "4K Blu-ray", "Blu-ray", "DVD", "VHS", "Digital"];
+const OWN_STORES = ["Apple TV", "Google Play / YouTube", "Prime Video", "Microsoft Store", "Fandango at Home", "Plex", "Other"];
+const ownOf = id => st(String(id)).own || null;
+const ownLabel = o => o ? [...(o.p || []), ...(o.s || [])].join(", ") : "";
+function ownBtn(id, plats) {
+  const o = ownOf(id);
+  return `<button class="btn ghost own" data-own="${id}" data-plats="${esc((plats || []).join("|"))}" aria-pressed="${!!o}" title="${esc(o ? "Owned: " + ownLabel(o) : "Mark as owned")}">${ICON.own}${o ? "Owned" : "Owned?"}${isPro() ? "" : ` <span class="protag">${ICON.lock}PRO</span>`}</button>`;
+}
+function syncOwn(id) {
+  $$(`[data-own="${id}"]`).forEach(b => { const o = ownOf(id); b.setAttribute("aria-pressed", !!o); b.title = o ? "Owned: " + ownLabel(o) : "Mark as owned"; b.innerHTML = `${ICON.own}${o ? "Owned" : "Owned?"}${isPro() ? "" : ` <span class="protag">${ICON.lock}PRO</span>`}`; });
+  $$(`.card[data-mid="${id}"] .ownf`).forEach(f => f.remove());
+  if (ownOf(id)) $$(`.card[data-mid="${id}"] .poster`).forEach(p => p.insertAdjacentHTML("beforeend", `<span class="ownf" title="${esc(ownLabel(ownOf(id)))}">${ICON.own}</span>`));
+}
+function openOwn(id, plats) {
+  if (!isPro()) return openPro("Your owned collection is part of BingeHoney Pro.");
+  let m = $("#ownModal");
+  if (!m) { document.body.insertAdjacentHTML("beforeend", `<div class="modal" id="ownModal" role="dialog" aria-modal="true" aria-label="Owned" hidden><div class="mbox ownbox" id="ownBox"></div></div>`); m = $("#ownModal"); }
+  const o = ownOf(id) || { p: [], s: [] }, info = MOV.get(String(id)) || st(String(id));
+  const formats = [...new Set([...(plats || []).filter(Boolean), ...OWN_FORMATS, ...(o.p || [])])];
+  const stores = [...new Set([...OWN_STORES, ...(o.s || [])])];
+  const chips = (arr, sel, k) => arr.map(x => `<button type="button" class="chip" data-ok="${k}" data-v="${esc(x)}" aria-pressed="${sel.includes(x)}">${esc(x)}</button>`).join("");
+  $("#ownBox").innerHTML = `<button class="x" data-close aria-label="Close">✕</button>
+    <h2>${ICON.own} I own ${esc(info.t || info.title || info.name || "this")}</h2>
+    <p class="mut">Where do you own it? Pick everything that applies.</p>
+    <h3 class="ownh">Format</h3><div class="chips">${chips(formats, o.p || [], "p")}</div>
+    <h3 class="ownh">Digital store</h3><div class="chips">${chips(stores, o.s || [], "s")}</div>
+    <label class="ownh" for="ownNote">Note (edition, box set, who borrowed it…)</label>
+    <input id="ownNote" maxlength="120" value="${esc(o.n || "")}" placeholder="e.g. Steelbook, signed copy">
+    <div class="acts ownacts">${ownOf(id) ? `<button class="btn ghost danger" id="ownDel">Not owned any more</button>` : ""}<button class="btn" id="ownSave">Save</button></div>`;
+  $("#ownBox").onclick = e => { const c = e.target.closest("[data-ok]"); if (c) c.setAttribute("aria-pressed", c.getAttribute("aria-pressed") !== "true"); };
+  $("#ownSave").onclick = () => {
+    const pick = k => $$(`#ownBox [data-ok="${k}"][aria-pressed="true"]`).map(c => c.dataset.v);
+    const own = { p: pick("p"), s: pick("s"), n: $("#ownNote").value.trim(), at: Date.now() };
+    if (!own.n) delete own.n;
+    setState(id, { own }); syncOwn(String(id)); m.hidden = true;
+    toast(own.p.length || own.s.length ? "Owned on " + ownLabel(own) : "Marked as owned");
+  };
+  const d = $("#ownDel"); if (d) d.onclick = () => { setState(id, { own: undefined }); syncOwn(String(id)); m.hidden = true; toast("Removed from your collection"); };
+  m.hidden = false;
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-own]"); if (!b) return;
+  e.preventDefault(); e.stopPropagation(); openOwn(b.dataset.own, (b.dataset.plats || "").split("|").filter(Boolean));
+}, true);
+let ownFilter = "";
+function ownTools() {
+  if (tab !== "own") { ownFilter = ""; return; }
+  const all = Object.values(db.shows).filter(m => m.own), cnt = {};
+  all.forEach(m => [...(m.own.p || []), ...(m.own.s || [])].forEach(x => cnt[x] = (cnt[x] || 0) + 1));
+  const tags = Object.entries(cnt).sort((a, b) => b[1] - a[1]);
+  if (ownFilter && !cnt[ownFilter]) ownFilter = "";
+  const tools = $("#listTools");
+  if (tags.length) tools.insertAdjacentHTML("beforeend", `<div class="chips ownfilter"><button class="chip" data-of="" aria-pressed="${!ownFilter}">All <b>${all.length}</b></button>${tags.map(([k, n]) => `<button class="chip" data-of="${esc(k)}" aria-pressed="${ownFilter === k}">${esc(k)} <b>${n}</b></button>`).join("")}</div>`);
+  const apply = () => $$("#listGrid .card[data-mid]").forEach(c => { const o = ownOf(c.dataset.mid); c.hidden = !!ownFilter && !(o && [...(o.p || []), ...(o.s || [])].includes(ownFilter)); });
+  $$(".ownfilter [data-of]").forEach(b => b.onclick = () => { ownFilter = b.dataset.of; $$(".ownfilter [data-of]").forEach(x => x.setAttribute("aria-pressed", x === b)); apply(); });
+  apply();
+}
+{ const _rl = renderList; renderList = function () { _rl(); ownTools(); $$("#listGrid .card[data-mid]").forEach(c => { if (ownOf(c.dataset.mid) && !c.querySelector(".ownf")) c.querySelector(".poster")?.insertAdjacentHTML("beforeend", `<span class="ownf" title="${esc(ownLabel(ownOf(c.dataset.mid)))}">${ICON.own}</span>`); }); }; }
+
+/* ---------- On this day ---------- */
+const otdKey = () => { const d = new Date(); return `${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
+const otdDate = x => x.release_date || x.first_air_date || x.released || "";
+const yearsAgo = x => THIS_YEAR - +otdDate(x).slice(0, 4);
+const ago = n => n === 1 ? "1 year ago" : `${n} years ago`;
+async function loadOTD() {
+  const sec = $("#otd"); if (!sec) return;
+  try {
+    const r = await fetch("data/otd.json", { cache: "no-cache" }); if (!r.ok) return;
+    const items = ((await r.json()).days || {})[otdKey()] || [];
+    if (!items.length) return;
+    const top = items[0], nm0 = top.title || top.name;
+    $("#otdLead").innerHTML = `<b>${esc(nm0)}</b> premiered today, ${ago(yearsAgo(top))}. ${items.length > 1 ? "Also born on this date:" : ""}`;
+    $("#otdRow").innerHTML = items.map(x => card(x).replace('<span class="yr">', `<span class="yr"><b class="ago">${ago(yearsAgo(x))}</b> · `)).join("");
+    sec.hidden = false;
+    loadHomeDYK(top);
+  } catch (e) { console.warn("otd", e); }
+}
+
+/* ---------- Did you know ---------- */
+const plural = (n, w) => `${fmtNum(n)} ${w}${n === 1 ? "" : "s"}`;
+const bigMoney = n => n >= 1e9 ? `$${(n / 1e9).toFixed(n >= 1e10 ? 0 : 1)} billion` : n >= 1e6 ? `$${Math.round(n / 1e6)} million` : `$${fmtNum(n)}`;
+function dykSection(m) {
+  const f = dykFacts(m).slice(0, 4);
+  return f.length ? `<section class="sec dyk"><h2>Did you know?</h2><ul>${f.map(x => `<li>${x}</li>`).join("")}</ul></section>` : "";
+}
+async function loadHomeDYK(top) {
+  const box = $("#homeDyk"); if (!box) return;
+  const ck = "bingehoney.dyk." + otdKey();
+  try {
+    let fact = sessionStorage.getItem(ck);
+    if (!fact) {
+      const facts = dykFacts(await (id => tmdb(`/tv/${id}`, { append_to_response: "aggregate_credits" }))(top.id));
+      if (!facts.length) return;
+      fact = facts[rnd(Math.min(facts.length, 3))];
+      try { sessionStorage.setItem(ck, fact); } catch {}
+    }
+    box.innerHTML = `<span class="dykq">Did you know?</span> <a href="#show/${top.id}">${esc(top.title || top.name)}</a>: ${fact}`;
+    box.hidden = false;
+  } catch (e) { console.warn("dyk", e); }
+}
+
+function dykFacts(m) {
+  if (!m) return [];
+  const f = [], eps = m.number_of_episodes || 0, seasons = m.number_of_seasons || 0;
+  const rt = (m.episode_run_time || []).length ? Math.round(m.episode_run_time.reduce((a, b) => a + b, 0) / m.episode_run_time.length) : m.last_episode_to_air?.runtime || 0;
+  if (eps && rt) {
+    const mins = eps * rt, d = Math.floor(mins / 1440), h = Math.round((mins % 1440) / 60);
+    f.push(`Watching all <b>${plural(eps, "episode")}</b> takes about <b>${d ? `${plural(d, "day")}${h ? ` and ${plural(h, "hour")}` : ""}` : plural(Math.max(1, Math.round(mins / 60)), "hour")}</b> non-stop.`);
+  }
+  const y1 = (m.first_air_date || "").slice(0, 4), y2 = (m.last_air_date || "").slice(0, 4);
+  if (y1 && (m.status === "Ended" || m.status === "Canceled") && y2) {
+    const n = +y2 - +y1;
+    f.push(m.status === "Canceled" ? `It was <b>cancelled</b> after ${plural(seasons, "season")} (${y1}–${y2}).` : n >= 1 ? `It ran for <b>${plural(n, "year")}</b>, from ${y1} to ${y2}.` : `It ran for just one year, ${y1}.`);
+  } else if (y1 && +y1 < THIS_YEAR - 4 && m.in_production) f.push(`It has been on the air since <b>${y1}</b> and is still being made.`);
+  if (seasons >= 8) f.push(`It has <b>${seasons} seasons</b>, more than most shows ever get.`);
+  if ((m.networks || []).length) f.push(`It aired on <b>${esc(m.networks.slice(0, 2).map(n => n.name).join(" and "))}</b>.`);
+  if ((m.created_by || []).length) f.push(`It was created by <b>${esc(m.created_by.slice(0, 3).map(c => c.name).join(", "))}</b>.`);
+  const oc = (m.origin_country || [])[0];
+  if (oc && oc !== "US") { try { f.push(`It comes from <b>${esc(new Intl.DisplayNames(["en"], { type: "region" }).of(oc))}</b>.`); } catch {} }
+  const cast = (m.aggregate_credits?.cast || []).length;
+  if (cast >= 80) f.push(`<b>${fmtNum(cast)} actors</b> have appeared in it.`);
+  if (m.vote_count >= 1000) f.push(`<b>${fmtNum(m.vote_count)}</b> people have rated it on TMDB, averaging ★ ${m.vote_average.toFixed(1)}.`);
+  return f;
+}
+
 async function start() {
   applyPro(); revalidatePro(); fillAds();
   try { GENRES = (await tmdb("/genre/tv/list")).genres.filter(g => g.id !== 10763 && g.id !== 10767); } catch (e) { console.warn("TMDB", e); }
   $("#fGenre").innerHTML = `<option value="">All</option>` + GENRES.map(g => `<option value="${g.id}">${esc(g.name)}</option>`).join("");
   renderAdv();
-  loadHero(); spin(); loadMood(); loadGenreChips(); browse(true);
+  loadHero(); spin(); loadOTD(); loadMood(); loadGenreChips(); browse(true);
   if (!started) { started = true; route(); }
 }
 start();
