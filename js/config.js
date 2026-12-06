@@ -51,6 +51,7 @@ window.BINGEHONEY_CONFIG = {
 // BingeHoney has its OWN Firebase project, so its accounts are separate from the other sites.
 // Leave apiKey empty and the Sign in button stays hidden. Setup steps: README → "Sign in".
 window.HONEY_SITE = {
+  GA_ID: "",                             // Google Analytics 4 measurement ID (G-XXXXXXXXXX); empty = off. Only loads after the visitor accepts.
   ID: "bingehoney",
   NAME: "BingeHoney",
   DB_KEY: "bingehoney.db.v1",            // what gets synced: lists, diary, ratings, settings
