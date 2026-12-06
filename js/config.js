@@ -22,7 +22,7 @@ window.BINGEHONEY_CONFIG = {
   // Leave CLIENT empty until your AdSense account is approved. Until then the
   // ad spaces show a small "Go Pro" banner instead. Pro members never see ads.
   ADS: {
-    CLIENT: "",            // e.g. "ca-pub-1234567890123456"
+    CLIENT: "ca-pub-9998734808633197",            // e.g. "ca-pub-1234567890123456"
     SLOTS: {               // ad unit IDs from AdSense > Ads > By ad unit
       home: "",            // wide banner under Discover
       grid: "",            // in-feed ad between series posters
