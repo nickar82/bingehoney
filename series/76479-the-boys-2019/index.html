@@ -21,6 +21,7 @@
 <meta name="twitter:image" content="https://image.tmdb.org/t/p/w1280/bq28ajZaoMyzEIm6REelqyqtEDZ.jpg">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TVSeries","name":"The Boys","description":"A group of vigilantes known informally as “The Boys” set out to take down corrupt superheroes with no more than blue-collar grit and a willingness to fight dirty.","image":"https://image.tmdb.org/t/p/w500/in1R2dDc421JxsoRWaIIAqVI2KE.jpg","datePublished":"2019-07-25","genre":["Sci-Fi & Fantasy","Action & Adventure"],"actor":[{"@type":"Person","name":"Karl Urban"},{"@type":"Person","name":"Jack Quaid"},{"@type":"Person","name":"Antony Starr"},{"@type":"Person","name":"Erin Moriarty"},{"@type":"Person","name":"Laz Alonso"},{"@type":"Person","name":"Chace Crawford"}],"creator":[{"@type":"Person","name":"Eric Kripke"}],"numberOfSeasons":5,"aggregateRating":{"@type":"AggregateRating","ratingValue":8.4,"bestRating":10,"worstRating":0,"ratingCount":13745}}</script>
 <!--/seo-->
+<meta name="google-adsense-account" content="ca-pub-9998734808633197">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://image.tmdb.org">
@@ -29,7 +30,7 @@
 <meta property="og:title" content="BingeHoney">
 <meta property="og:description" content="Every TV series: seasons, episodes, ratings, trailers and where to watch.">
 <meta name="theme-color" content="#0a0a0a">
-<link rel="stylesheet" href="css/style.css?v=6">
+<link rel="stylesheet" href="css/style.css?v=14">
 <script>if(!location.hash)history.replaceState(null,"",location.pathname+location.search+"#show/76479");</script>
 <style>.seo-pre{padding:40px 0 60px}.seo-pre .sp{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:32px;align-items:start}.seo-pre img{width:100%;border-radius:14px}.seo-pre h1{margin:.1em 0}.seo-pre ul{columns:3 180px}.seo-pre a{color:var(--y)}@media(max-width:700px){.seo-pre .sp{grid-template-columns:minmax(0,1fr)}}</style>
 </head>
@@ -75,6 +76,15 @@
     </div>
   </section>
 
+  <section class="band dark2" id="otd" hidden>
+    <div class="wrap">
+      <h2>On this day</h2>
+      <p class="mut" id="otdLead"></p>
+      <div class="row" id="otdRow"></div>
+      <p class="dykline" id="homeDyk" hidden></p>
+    </div>
+  </section>
+
   <div class="adband" data-ad="home"></div>
 
   <section class="band dark2" id="genres">
@@ -100,6 +110,7 @@
       </div>
       <div class="advbar"><button class="chip" id="moreFilters" aria-pressed="false">More filters</button></div>
       <div id="advPanel" class="advpanel" hidden></div>
+      <div id="searchPeople"></div>
       <div class="count" id="count"></div>
       <div class="grid" id="grid"></div>
       <div class="more"><button class="btn" id="loadMore" hidden>Load more</button></div>
@@ -174,8 +185,8 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/config.js?v=7"></script>
-<script src="js/app.js?v=8"></script>
-<script src="js/account.js?v=2"></script>
+<script src="js/config.js?v=11"></script>
+<script src="js/app.js?v=14"></script>
+<script src="js/account.js?v=3"></script>
 </body>
 </html>

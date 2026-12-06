@@ -21,6 +21,7 @@
 <meta name="twitter:image" content="https://image.tmdb.org/t/p/w780/c7YQQAg2oX3RlHgdG4JBFn2HOHC.jpg">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TVSeries","name":"Number 96","description":"Number 96 was a popular Australian soap opera set in a Sydney apartment block. Don Cash and Bill Harmon of the Cash Harmon Television production company, produced the series for Network Ten, which requested a Coronation Street-type serial, and specifically one that explored adult subjects. The…","image":"https://image.tmdb.org/t/p/w500/c7YQQAg2oX3RlHgdG4JBFn2HOHC.jpg","datePublished":"1972-03-13","genre":["Comedy","Crime","Drama"],"actor":[{"@type":"Person","name":"Tom Oliver"},{"@type":"Person","name":"Ray Meagher"},{"@type":"Person","name":"Anne Charleston"},{"@type":"Person","name":"Abigail"},{"@type":"Person","name":"Rowena Wallace"},{"@type":"Person","name":"Bettina Welch"}],"creator":[{"@type":"Person","name":"David Sale"}],"numberOfSeasons":6}</script>
 <!--/seo-->
+<meta name="google-adsense-account" content="ca-pub-9998734808633197">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://image.tmdb.org">
@@ -29,7 +30,7 @@
 <meta property="og:title" content="BingeHoney">
 <meta property="og:description" content="Every TV series: seasons, episodes, ratings, trailers and where to watch.">
 <meta name="theme-color" content="#0a0a0a">
-<link rel="stylesheet" href="css/style.css?v=6">
+<link rel="stylesheet" href="css/style.css?v=14">
 <script>if(!location.hash)history.replaceState(null,"",location.pathname+location.search+"#show/3229");</script>
 <style>.seo-pre{padding:40px 0 60px}.seo-pre .sp{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:32px;align-items:start}.seo-pre img{width:100%;border-radius:14px}.seo-pre h1{margin:.1em 0}.seo-pre ul{columns:3 180px}.seo-pre a{color:var(--y)}@media(max-width:700px){.seo-pre .sp{grid-template-columns:minmax(0,1fr)}}</style>
 </head>
@@ -75,6 +76,15 @@
     </div>
   </section>
 
+  <section class="band dark2" id="otd" hidden>
+    <div class="wrap">
+      <h2>On this day</h2>
+      <p class="mut" id="otdLead"></p>
+      <div class="row" id="otdRow"></div>
+      <p class="dykline" id="homeDyk" hidden></p>
+    </div>
+  </section>
+
   <div class="adband" data-ad="home"></div>
 
   <section class="band dark2" id="genres">
@@ -100,6 +110,7 @@
       </div>
       <div class="advbar"><button class="chip" id="moreFilters" aria-pressed="false">More filters</button></div>
       <div id="advPanel" class="advpanel" hidden></div>
+      <div id="searchPeople"></div>
       <div class="count" id="count"></div>
       <div class="grid" id="grid"></div>
       <div class="more"><button class="btn" id="loadMore" hidden>Load more</button></div>
@@ -174,8 +185,8 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/config.js?v=7"></script>
-<script src="js/app.js?v=8"></script>
-<script src="js/account.js?v=2"></script>
+<script src="js/config.js?v=11"></script>
+<script src="js/app.js?v=14"></script>
+<script src="js/account.js?v=3"></script>
 </body>
 </html>

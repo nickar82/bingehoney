@@ -21,6 +21,7 @@
 <meta name="twitter:image" content="https://image.tmdb.org/t/p/w1280/5DTNhF0RnoINocRYLVj3aVi9Ttd.jpg">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TVSeries","name":"La Petite Histoire de France","description":"**1810:** Renata Plancher, cousin of Napoleon, Jean Plancher, and their son Baptiste run an inn, \"Chez Bonaparte,\" in Paris, Faubourg Saint-Honoré. Jean complains that the Emperor has shown them no regard since coming to power. **1695:** Count Philippe Honoré de Roche Saint-Pierre, cousin of Louis…","image":"https://image.tmdb.org/t/p/w500/5PyRUHh1bYzj8tAiWLgPvEwxcqh.jpg","datePublished":"2015-11-28","genre":["Comedy","Family"],"actor":[{"@type":"Person","name":"Alban Ivanov"},{"@type":"Person","name":"Ophélia Kolb"},{"@type":"Person","name":"David Salles"},{"@type":"Person","name":"Karina Marimon"},{"@type":"Person","name":"François Levantal"},{"@type":"Person","name":"Anne-Sophie Girard"}],"creator":[{"@type":"Person","name":"Frank Cimière"},{"@type":"Person","name":"Jamel Debbouze"},{"@type":"Person","name":"Laurent Tiphaine"}],"numberOfSeasons":6}</script>
 <!--/seo-->
+<meta name="google-adsense-account" content="ca-pub-9998734808633197">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://image.tmdb.org">
@@ -29,7 +30,7 @@
 <meta property="og:title" content="BingeHoney">
 <meta property="og:description" content="Every TV series: seasons, episodes, ratings, trailers and where to watch.">
 <meta name="theme-color" content="#0a0a0a">
-<link rel="stylesheet" href="css/style.css?v=6">
+<link rel="stylesheet" href="css/style.css?v=14">
 <script>if(!location.hash)history.replaceState(null,"",location.pathname+location.search+"#show/71870");</script>
 <style>.seo-pre{padding:40px 0 60px}.seo-pre .sp{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:32px;align-items:start}.seo-pre img{width:100%;border-radius:14px}.seo-pre h1{margin:.1em 0}.seo-pre ul{columns:3 180px}.seo-pre a{color:var(--y)}@media(max-width:700px){.seo-pre .sp{grid-template-columns:minmax(0,1fr)}}</style>
 </head>
@@ -75,6 +76,15 @@
     </div>
   </section>
 
+  <section class="band dark2" id="otd" hidden>
+    <div class="wrap">
+      <h2>On this day</h2>
+      <p class="mut" id="otdLead"></p>
+      <div class="row" id="otdRow"></div>
+      <p class="dykline" id="homeDyk" hidden></p>
+    </div>
+  </section>
+
   <div class="adband" data-ad="home"></div>
 
   <section class="band dark2" id="genres">
@@ -100,6 +110,7 @@
       </div>
       <div class="advbar"><button class="chip" id="moreFilters" aria-pressed="false">More filters</button></div>
       <div id="advPanel" class="advpanel" hidden></div>
+      <div id="searchPeople"></div>
       <div class="count" id="count"></div>
       <div class="grid" id="grid"></div>
       <div class="more"><button class="btn" id="loadMore" hidden>Load more</button></div>
@@ -180,8 +191,8 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/config.js?v=7"></script>
-<script src="js/app.js?v=8"></script>
-<script src="js/account.js?v=2"></script>
+<script src="js/config.js?v=11"></script>
+<script src="js/app.js?v=14"></script>
+<script src="js/account.js?v=3"></script>
 </body>
 </html>

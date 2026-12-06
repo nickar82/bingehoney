@@ -19,8 +19,9 @@
 <meta name="twitter:title" content="Seinfeld (1989): ratings, cast, trailer and where to watch | BingeHoney">
 <meta name="twitter:description" content="Seinfeld (1989): A stand-up comedian and his three offbeat friends weather the pitfalls and payoffs of life in New York City in the &#39;90s. It&#39;s a show about…">
 <meta name="twitter:image" content="https://image.tmdb.org/t/p/w1280/tMRdEsMg9MyXAkcufK9YJEeIaNW.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TVSeries","name":"Seinfeld","description":"A stand-up comedian and his three offbeat friends weather the pitfalls and payoffs of life in New York City in the '90s. It's a show about nothing.","image":"https://image.tmdb.org/t/p/w500/aCw8ONfyz3AhngVQa1E2Ss4KSUQ.jpg","datePublished":"1989-07-05","genre":["Comedy"],"actor":[{"@type":"Person","name":"Jerry Seinfeld"},{"@type":"Person","name":"Jason Alexander"},{"@type":"Person","name":"Michael Richards"},{"@type":"Person","name":"Julia Louis-Dreyfus"}],"creator":[{"@type":"Person","name":"Jerry Seinfeld"},{"@type":"Person","name":"Larry David"}],"numberOfSeasons":9,"aggregateRating":{"@type":"AggregateRating","ratingValue":8.2,"bestRating":10,"worstRating":0,"ratingCount":2557}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TVSeries","name":"Seinfeld","description":"A stand-up comedian and his three offbeat friends weather the pitfalls and payoffs of life in New York City in the '90s. It's a show about nothing.","image":"https://image.tmdb.org/t/p/w500/aCw8ONfyz3AhngVQa1E2Ss4KSUQ.jpg","datePublished":"1989-07-05","genre":["Comedy"],"actor":[{"@type":"Person","name":"Jerry Seinfeld"},{"@type":"Person","name":"Jason Alexander"},{"@type":"Person","name":"Michael Richards"},{"@type":"Person","name":"Julia Louis-Dreyfus"}],"creator":[{"@type":"Person","name":"Jerry Seinfeld"},{"@type":"Person","name":"Larry David"}],"numberOfSeasons":9,"aggregateRating":{"@type":"AggregateRating","ratingValue":8.2,"bestRating":10,"worstRating":0,"ratingCount":2558}}</script>
 <!--/seo-->
+<meta name="google-adsense-account" content="ca-pub-9998734808633197">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://image.tmdb.org">
@@ -29,7 +30,7 @@
 <meta property="og:title" content="BingeHoney">
 <meta property="og:description" content="Every TV series: seasons, episodes, ratings, trailers and where to watch.">
 <meta name="theme-color" content="#0a0a0a">
-<link rel="stylesheet" href="css/style.css?v=6">
+<link rel="stylesheet" href="css/style.css?v=14">
 <script>if(!location.hash)history.replaceState(null,"",location.pathname+location.search+"#show/1400");</script>
 <style>.seo-pre{padding:40px 0 60px}.seo-pre .sp{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:32px;align-items:start}.seo-pre img{width:100%;border-radius:14px}.seo-pre h1{margin:.1em 0}.seo-pre ul{columns:3 180px}.seo-pre a{color:var(--y)}@media(max-width:700px){.seo-pre .sp{grid-template-columns:minmax(0,1fr)}}</style>
 </head>
@@ -75,6 +76,15 @@
     </div>
   </section>
 
+  <section class="band dark2" id="otd" hidden>
+    <div class="wrap">
+      <h2>On this day</h2>
+      <p class="mut" id="otdLead"></p>
+      <div class="row" id="otdRow"></div>
+      <p class="dykline" id="homeDyk" hidden></p>
+    </div>
+  </section>
+
   <div class="adband" data-ad="home"></div>
 
   <section class="band dark2" id="genres">
@@ -100,6 +110,7 @@
       </div>
       <div class="advbar"><button class="chip" id="moreFilters" aria-pressed="false">More filters</button></div>
       <div id="advPanel" class="advpanel" hidden></div>
+      <div id="searchPeople"></div>
       <div class="count" id="count"></div>
       <div class="grid" id="grid"></div>
       <div class="more"><button class="btn" id="loadMore" hidden>Load more</button></div>
@@ -174,8 +185,8 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/config.js?v=7"></script>
-<script src="js/app.js?v=8"></script>
-<script src="js/account.js?v=2"></script>
+<script src="js/config.js?v=11"></script>
+<script src="js/app.js?v=14"></script>
+<script src="js/account.js?v=3"></script>
 </body>
 </html>
