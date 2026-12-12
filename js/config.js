@@ -24,10 +24,10 @@ window.BINGEHONEY_CONFIG = {
   ADS: {
     CLIENT: "ca-pub-9998734808633197",            // e.g. "ca-pub-1234567890123456"
     SLOTS: {               // ad unit IDs from AdSense > Ads > By ad unit
-      home: "",            // wide banner under Discover
-      grid: "",            // in-feed ad between series posters
-      movie: "",           // on each series page
-      footer: ""           // above the footer
+      home: "2935668299",            // wide banner under Discover
+      grid: "7310027575",            // in-feed ad between series posters
+      movie: "7992553851",           // on each series page
+      footer: "1040132693"           // above the footer
     }
   },
 
